@@ -2,19 +2,16 @@ clear all; close all; clc
 % For contrusting factor structure of NSSI functions using opnmf
 
 %% set workspace
-results_dir = 'F:\fAPCS\workpipeline\MDDfuncNSSI\results\';
-datafile = 'F:\fAPCS\workpipeline\MDDfuncNSSI\0_dataset\';
+results_dir = ' ';
+datafile = ' ';
 
-opnmf_path = 'D:\Papers\XiaoYang_Working\6_TP_NSSI_NMF&RCC_Xiao\code\MDDfuncNSSI\1_NSSI_factor\OPNMF';
+opnmf_path = '.\OPNMF';
 addpath(genpath(opnmf_path));
 
 %% read behavior data
 [func_data,func_data_txt] = xlsread([datafile 'NSSI_function.xlsx']);
 func_data(158,:) = []; % nssi function  = 0
-% func_data(278,:) = []; % have too many nssi
-% func_data(286,:) = []; % have a 1 score in all function score
 
-% sub name
 func_data_txt(1,:) = []; 
 func_data_txt(:,2:end) = []; 
 func_data_txt(158,:) = []; % nssi function  = 0
