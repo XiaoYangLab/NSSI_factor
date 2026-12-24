@@ -2,11 +2,11 @@ clear all; close all; clc
 % Subtyping patients based on nssi function factors
 
 %% set workspace
-results_dir = 'F:\fAPCS\workpipeline\MDDfuncNSSI\results\';
-datafile = 'F:\fAPCS\workpipeline\MDDfuncNSSI\0_dataset\';
+results_dir = ' ';
+datafile = ' ';
 
 %% clustering 
-load([results_dir '\b_factor\W_func.mat'],'W_func');
+load([results_dir '.\W_func.mat'],'W_func');
 % 2 ---> self; 1 ---> social
 for i = 1:size(W_func,2)
     [~,~,STATS] = glmfit([sex age edu freq SI SA diagnosis], W_func(:,i));
@@ -80,7 +80,7 @@ box off;
 %% clinical and demographical data
 % 1-->social 2-->self 3-->other
 [p_W1_sub,t_W1_sub,s_W1_sub] = anova1([sum(func(index == 1,loading(1,:) == 1),2);sum(func(index == 2,loading(1,:) == 1),2);sum(func(index == 3,loading(1,:) == 1),2)], ...
-    [ones(98,1); 2 * ones(154,1); 3 * ones(52,1)]); %55.298 18.838 14.1348 1.567(0.004) y(find(y>25)) = y(find(y>25))- 25
+    [ones(98,1); 2 * ones(154,1); 3 * ones(52,1)]); 
 multcompare(s_W1_sub)
 
 [p_W2_sub,t_W2_sub,s_W2_sub] = anova1([sum(func(index == 1,loading(2,:) == 1),2);sum(func(index == 2,loading(2,:) == 1),2);sum(func(index == 3,loading(2,:) == 1),2)], ...
@@ -230,7 +230,7 @@ set(gca,'XLim',[0 32]);
 set(gca,'YTick',[0:1:7]);
 
 %% emotional regulation
-emo_list = importdata([datafile 'emolist.txt']); % 27 63 10
+emo_list = importdata([datafile 'emolist.txt']); 
 for sub = 1:length(emo_list)
     for i = 1:length(func_data_txt)
         if strcmp(emo_list{sub}, func_data_txt{i}) == 1
